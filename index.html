@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Що мені відгукується? · Пауза для себе</title>
+<title>Вікові періоди розвитку · Пауза для себе</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#233f36;font:17px/1.6 system-ui,sans-serif}header,main,footer{width:min(700px,calc(100% - 32px));margin:auto}header{padding:24px 0 14px;border-bottom:1px solid #c1caba;font-weight:650}header span{color:#8b784c;margin-right:8px}main{margin:28px auto}article{padding:clamp(22px,6vw,48px);background:#fffdf7;border:1px solid #d4d9cb;border-radius:20px}h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.2;margin:12px 0 20px}h1{font-size:clamp(36px,7vw,54px)}h2{font-size:clamp(26px,4vw,35px)}h3{font-size:23px}small,footer{font-size:14px;color:#536457}button{font:inherit;color:#284535;background:#fffdf7;border:1px solid #91a795;border-radius:10px;padding:12px 20px;cursor:pointer}button.primary,button[aria-pressed=true]{background:#29553e;color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #a97427;outline-offset:4px}h1:focus,h2:focus{outline:none}.choices,.nav{display:flex;gap:12px;margin-top:24px}.choices button{flex:1}.nav{justify-content:space-between;flex-wrap:wrap}.rule{border-top:1px solid #d3dacd;padding-top:18px;margin-top:22px}.marked{border-left:4px solid #668365;padding-left:16px}footer{padding-bottom:30px}progress{width:100%;height:8px;accent-color:#4e7658}summary{cursor:pointer}li+li{margin-top:8px}
 </style></head><body>
@@ -68,7 +68,13 @@ function page(html){
  heading.tabIndex=-1;heading.focus();window.scrollTo(0,0);
 }
 function intro(){
- page(`<small>Саморефлексія · Транзакційний аналіз</small><h1>Що мені відгукується?</h1><p>З якою ситуацією ви хочете розібратися? Можливо, хочете відмовити, але щоразу погоджуєтеся. Або після маленької помилки ще довго себе критикуєте.</p><p>Тримайте свій приклад у думці. Прочитайте запитання, зробіть паузу й оберіть відповідь, найближчу до вашого досвіду.</p><p class="rule"><strong>42 запитання · 5 вікових періодів</strong></p><p>Анкета допоможе обрати тему для роздумів. Визначити за відповідями, коли й чому виникла складність, неможливо.</p><button class="primary" onclick="ask()">Почати →</button>`);
+ page(`<small>Анкета · Транзакційний аналіз</small>
+ <h1>Вікові періоди розвитку</h1>
+ <p>З якими періодами вашого розвитку можуть бути пов’язані нинішні труднощі? Ця анкета пропонує поглянути на ваш досвід загалом.</p>
+ <p>Прочитайте кожне запитання, зробіть паузу й прислухайтеся до себе. Оберіть «Так» або «Ні» залежно від того, наскільки описане вам знайоме.</p>
+ <p class="rule"><strong>42 запитання · 5 вікових періодів</strong></p>
+ <p>Якщо у віковому розділі ви відповісте «Так» щонайменше на половину запитань, у результаті побачите цей період як орієнтир для подальшого дослідження.</p>
+ <button class="primary" onclick="ask()">Почати →</button>`);
 }
 function ask(){
  page(`<small>Запитання ${index+1} із ${questions.length}</small><progress aria-label="Кількість відповідей" max="${questions.length}" value="${answers.filter(x=>x!==null).length}"></progress><h2>${questions[index]}</h2><div class="choices"><button onclick="choose(true)" aria-pressed="${answers[index]===true}">Так</button><button onclick="choose(false)" aria-pressed="${answers[index]===false}">Ні</button></div><div class="nav rule"><button onclick="previous()">← Назад</button><button class="primary" id="next" onclick="advance()" ${answers[index]===null?'disabled':''}>${index===questions.length-1?'Побачити результат':'Далі →'}</button></div>`);
@@ -92,8 +98,21 @@ function score(){
 function result(){
  const rows=score();
  const marked=rows.filter(r=>r.marked);
- const summary=marked.length?'Ви відповіли «Так» щонайменше на половину запитань у таких розділах: <strong>'+marked.map(r=>r.age.toLowerCase()).join(' · ')+'</strong>.':'У кожному розділі відповідей «Так» менше половини. Для роздумів можна обрати навіть одне запитання, яке привернуло вашу увагу.';
- page(`<small>Результат анкети</small><h1>Ваші орієнтири</h1><p>${summary}</p><p>Вік у назві розділу взято з анкети. Бал показує, скільки описів ви впізнали у своєму досвіді. Він не визначає ймовірність події в цьому віці.</p>${rows.map(r=>`<section class="rule"><div class="${r.marked?'marked':''}"><small>${r.age}</small><h3>${r.theme}</h3><strong>«Так» — ${r.yes.length} із ${r.total}</strong>${r.marked?`<p>${r.prompt}</p>`:''}${r.yes.length?`<details><summary>Переглянути мої «Так»</summary><ul>${r.yes.map(q=>'<li>'+q+'</li>').join('')}</ul></details>`:''}</div></section>`).join('')}<section class="rule"><h2>Коли це вже траплялося?</h2><p>Поверніться до ситуації, з якою починали. Чи пригадується інший конкретний випадок, коли ви відчували або робили щось подібне? Скільки вам тоді приблизно було років?</p><p>Можна завершити фразу «Я пам’ятаю це щонайменше з…». Якщо нічого не пригадується, достатньо вашого прикладу із сьогоднішнього життя.</p></section><div class="nav"><button onclick="ask()">← До відповідей</button><button onclick="restart()">Пройти ще раз</button></div>`);
+ const summary=marked.length
+  ? `<p>За ключем анкети варто звернути увагу на такі вікові періоди:</p>
+     <ul>${marked.map(r=>`<li><strong>${r.age}</strong> — ${r.yes.length} із ${r.total} відповідей «Так».</li>`).join('')}</ul>
+     <p>У кожному з цих розділів ви відповіли «Так» щонайменше на половину запитань. За задумом анкети, досвід відповідного віку можна розглянути як один із можливих витоків ваших нинішніх труднощів. Самі відповіді не встановлюють, що саме відбулося або коли виникла складність.</p>`
+  : '<p>У кожному з п’яти розділів відповідей «Так» менше половини. За правилом підрахунку анкета не виділяє жодного вікового періоду. Окремі відповіді все одно можуть бути важливими для вас.</p>';
+ const details=rows.map(r=>`
+  <section class="rule"><div class="${r.marked?'marked':''}">
+   <h3>${r.age}</h3><p>${r.theme}</p>
+   <strong>«Так» — ${r.yes.length} із ${r.total}</strong> · Поріг — ${Math.ceil(r.total/2)}
+   ${r.marked?`<p>${r.prompt}</p>`:''}
+   ${r.yes.length?`<details><summary>Переглянути мої «Так»</summary><ul>${r.yes.map(q=>'<li>'+q+'</li>').join('')}</ul></details>`:''}
+  </div></section>`).join('');
+ page(`<small>Результат анкети</small><h1>Ваші вікові орієнтири</h1>
+  ${summary}<h2 class="rule">Результати за розділами</h2>${details}
+  <div class="nav"><button onclick="ask()">← До відповідей</button><button onclick="restart()">Пройти ще раз</button></div>`);
 }
 function restart(){answers.fill(null);index=0;intro()}
 intro();
