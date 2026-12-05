@@ -110,7 +110,7 @@ function result(){
    <table><thead><tr><th scope="col">Номери запитань</th><th scope="col">Віковий період</th></tr></thead>
    <tbody>${rows.map(row=>`<tr><td>${row.first}–${row.last}</td><td>${row.age}</td></tr>`).join('')}</tbody></table>
   </section>
-  <section class="rule"><h2>Звернутися до психолога</h2><p><strong>Євген Кирбаба</strong></p><div class="contact"><a href="https://t.me/yevhenkyrbaba" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://wa.me/380634001819" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></section>
+  <section class="rule"><h2>Можемо обговорити це разом</h2><p>Можливо, якесь запитання нагадало вам знайому ситуацію або після анкети залишилося щось, у чому хочеться розібратися. Якщо захочете про це поговорити, напишіть мені. На консультації можемо почати саме з того, що для вас зараз важливо.</p><p><strong>Євген Кирбаба, психолог-практик</strong></p><div class="contact"><a href="https://t.me/yevhenkyrbaba" target="_blank" rel="noopener noreferrer">Написати в Telegram</a><a href="https://wa.me/380634001819" target="_blank" rel="noopener noreferrer">Написати у WhatsApp</a></div></section>
   <div class="nav"><button onclick="ask()">← До відповідей</button><button onclick="restart()">Пройти ще раз</button></div>`);
 }
 function restart(){answers.fill(null);index=0;intro()}
