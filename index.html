@@ -6,6 +6,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#233f36;font:17px/1.6 system-ui,sans-serif}header,main,footer{width:min(700px,calc(100% - 32px));margin:auto}header{padding:24px 0 14px;border-bottom:1px solid #c1caba;font-weight:650}header span{color:#8b784c;margin-right:8px}main{margin:28px auto}article{padding:clamp(22px,6vw,48px);background:#fffdf7;border:1px solid #d4d9cb;border-radius:20px}h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.2;margin:12px 0 20px}h1{font-size:clamp(36px,7vw,54px)}h2{font-size:clamp(26px,4vw,35px)}h3{font-size:23px}small,footer{font-size:14px;color:#536457}button{font:inherit;color:#284535;background:#fffdf7;border:1px solid #91a795;border-radius:10px;padding:12px 20px;cursor:pointer}button.primary,button[aria-pressed=true]{background:#29553e;color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #a97427;outline-offset:4px}h1:focus,h2:focus{outline:none}.choices,.nav{display:flex;gap:12px;margin-top:24px}.choices button{flex:1}.nav{justify-content:space-between;flex-wrap:wrap}.rule{border-top:1px solid #d3dacd;padding-top:18px;margin-top:22px}.marked{border-left:4px solid #668365;padding-left:16px}footer{padding-bottom:30px}progress{width:100%;height:8px;accent-color:#4e7658}summary{cursor:pointer}li+li{margin-top:8px}
 .contact{display:flex;flex-wrap:wrap;gap:12px}.contact a{padding:10px 20px;border-radius:10px;background:#29553e;color:white;text-decoration:none}.contact a:hover{text-decoration:underline}.contact a:focus-visible{outline:3px solid #a97427;outline-offset:4px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #d3dacd;vertical-align:top}
 </style></head><body>
 <header><span aria-hidden="true">◒</span> Пауза для себе</header><main><article id="app"></article></main>
 <footer>Ваші відповіді залишаються в цій вкладці. Після оновлення сторінки вони зникають.</footer><noscript>Щоб пройти анкету, увімкніть JavaScript у браузері.</noscript>
@@ -89,19 +90,26 @@ function advance(){if(answers[index]===null)return;if(index===questions.length-1
 function score(){
  let offset=0;
  return groups.map(([age,theme,prompt,items])=>{
+  const first=offset+1;
   const yes=items.filter((q,i)=>answers[offset+i]===true);
   offset+=items.length;
-  return {age,theme,prompt,yes,total:items.length,marked:yes.length*2>=items.length};
+  return {age,theme,prompt,yes,first,last:offset,total:items.length,marked:yes.length*2>=items.length};
  });
 }
 function result(){
- const marked=score().filter(row=>row.marked);
+ const rows=score();
+ const marked=rows.filter(row=>row.marked);
  const summary=marked.length
   ? `<p>У наведених нижче розділах ви відповіли «Так» на <strong>50% або більше запитань</strong>.</p>
      <ul>${marked.map(row=>`<li>${row.age} — <strong>${Math.round(100*row.yes.length/row.total)}%</strong></li>`).join('')}</ul>
      <p>Саме на ці періоди варто звернути увагу в роботі з психологом. Можливо, у досвіді цього віку є щось, що допоможе зрозуміти витоки ваших нинішніх труднощів.</p>`
   : '<p>У кожному розділі ви відповіли «Так» менш ніж на 50% запитань. Анкета не виділила окремого періоду. З психологом можна обговорити те, що вас турбує зараз.</p>';
  page(`<h1>Ваш результат</h1>${summary}
+  <section class="rule"><h2>Які запитання стосувалися кожного віку?</h2>
+   <p>У цій анкеті з транзакційного аналізу запитання об’єднані в п’ять груп. Кожна група відповідає певному віковому періоду.</p>
+   <table><thead><tr><th scope="col">Номери запитань</th><th scope="col">Віковий період</th></tr></thead>
+   <tbody>${rows.map(row=>`<tr><td>${row.first}–${row.last}</td><td>${row.age}</td></tr>`).join('')}</tbody></table>
+  </section>
   <section class="rule"><h2>Звернутися до психолога</h2><p><strong>Євген Кирбаба</strong></p><div class="contact"><a href="https://t.me/yevhenkyrbaba" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://wa.me/380634001819" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></section>
   <div class="nav"><button onclick="ask()">← До відповідей</button><button onclick="restart()">Пройти ще раз</button></div>`);
 }
