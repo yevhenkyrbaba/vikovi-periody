@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Що мені відгукується? · Пауза для себе</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#233f36;font:17px/1.6 system-ui,sans-serif}header,main,footer{width:min(700px,calc(100% - 32px));margin:auto}header{padding:24px 0 14px;border-bottom:1px solid #c1caba;font-weight:650}header span{color:#8b784c;margin-right:8px}main{margin:28px auto}article{padding:clamp(22px,6vw,48px);background:#fffdf7;border:1px solid #d4d9cb;border-radius:20px}h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.2;margin:12px 0 20px}h1{font-size:clamp(36px,7vw,54px)}h2{font-size:clamp(26px,4vw,35px)}h3{font-size:23px}small,footer{font-size:14px;color:#536457}button{font:inherit;color:#284535;background:#fffdf7;border:1px solid #91a795;border-radius:10px;padding:12px 20px;cursor:pointer}button.primary,button[aria-pressed=true]{background:#29553e;color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #a97427;outline-offset:4px}h1:focus,h2:focus{outline:none}.choices,.nav{display:flex;gap:12px;margin-top:24px}.choices button{flex:1}.nav{justify-content:space-between;flex-wrap:wrap}.rule{border-top:1px solid #d3dacd;padding-top:18px;margin-top:22px}.marked{border-left:4px solid #668365;padding-left:16px}footer{padding-bottom:30px}progress{width:100%;height:8px;accent-color:#4e7658}summary{cursor:pointer}li+li{margin-top:8px}
+</style></head><body>
+<header><span aria-hidden="true">◒</span> Пауза для себе</header><main><article id="app"></article></main>
+<footer>Ваші відповіді залишаються в цій вкладці. Після оновлення сторінки вони зникають.</footer><noscript>Щоб пройти анкету, увімкніть JavaScript у браузері.</noscript>
+<script>
+const groups=[
+['Від народження до 6 місяців','Потреби, довіра й турбота про себе','Як я помічаю, що мені потрібна підтримка? У кого можу її попросити?',[
+'Чи була у вас у минулому схильність до переїдання, вживання алкоголю або наркотиків?',
+'Чи буває, що ви сумніваєтеся у своїй здатності задовольнити власні потреби?',
+'Чи складно вам довіряти іншим людям настільки, що доводиться їх постійно контролювати?',
+'Чи ігноруєте ви сигнали свого тіла? Наприклад, їсте, коли не відчуваєте голоду, або не помічаєте, наскільки втомилися?',
+'Чи нехтуєте ви своїми потребами в повноцінному харчуванні та фізичній активності?',
+'Чи звертаєтеся ви до лікаря й стоматолога тільки в крайньому випадку?',
+'Чи відчуваєте ви глибокий страх, що вас покинуть? Чи відчуваєте або колись відчували відчай після завершення романтичних стосунків?']],
+['Від 6 місяців до 3 років','Власні бажання й межі','Коли мені востаннє хотілося відмовити? Що допомогло або завадило сказати «ні»?',[
+'Чи важко вам визначитися, чого ви хочете?',
+'Чи боїтеся ви досліджувати нове місце, коли вперше там опиняєтеся?',
+'Чи хочеться вам у складних ситуаціях, щоб хтось вказав, що робити?',
+'Чи буває, що ви надмірно тривожитеся через дрібниці?',
+'Чи часто у вас виникають конфлікти з представниками влади?',
+'Чи лякає вас чужий або власний гнів?',
+'Чи робите ви все можливе, щоб уникнути конфлікту?',
+'Чи відчуваєте ви провину, коли відмовляєте комусь?',
+'Чи часто ви надмірно критично ставитеся до людей?',
+'Коли ви досягаєте успіху, чи важко вам повірити у власні досягнення або порадіти їм?']],
+['Від 3 до 6 років','Почуття й відповідальність у стосунках','Яке почуття мені складно висловити? З ким я можу говорити про нього вільніше?',[
+'Чи виникають у вас труднощі в спілкуванні з партнером чи партнеркою, дітьми, керівником або друзями?',
+'Чи контролюєте ви свої почуття в більшості ситуацій?',
+'Чи важко вам висловлювати свої почуття?',
+'Чи відчуваєте ви відповідальність за поведінку й почуття інших людей? Наприклад, чи здається вам, що ви можете розсердити або образити людину?',
+'Чи часто ви приймаєте незрозумілу або суперечливу інформацію, не просячи пояснення?',
+'Чи відчуваєте ви відповідальність за труднощі в шлюбі або за розлучення ваших батьків?']],
+['Від 6 до 12 років','Місце серед інших і ставлення до помилок','Що я кажу собі після помилки? Які слова допомогли б мені спробувати ще раз?',[
+'Чи часто ви порівнюєте себе з іншими й вважаєте себе гіршими?',
+'Чи хотіли б ви мати більше друзів і подруг?',
+'Чи часто ви почуваєтеся незручно серед людей?',
+'Чи почуваєтеся ви незручно в групі?',
+'Чи часто у вас виникають конфлікти з колегами або членами сім’ї?',
+'Чи пишаєтеся ви тим, що суворо й точно дотримуєтеся законів?',
+'Чи часто ви відкладаєте те, що потрібно зробити?',
+'Чи важко вам довести справу до кінця?',
+'Чи боїтеся ви помилитися? Чи почуваєтеся принижено, коли вас змушують визнавати свої помилки?',
+'Чи часто ви злитеся або критикуєте інших?',
+'Чи багато часу ви витрачаєте на роздуми й аналіз того, що хтось вам сказав?',
+'Чи здається вам, що все, що ви робите, зроблено недостатньо добре?']],
+['Від 12 до 18 років','Самостійність і власна позиція','У якій ситуації мені важливо висловити власну думку? Як би вона прозвучала моїми словами?',[
+'Чи часто у вас виникають конфлікти з представниками влади (керівництвом, поліцією, іншими посадовими особами)?',
+'Чи сильно вас дратує безглуздість правил і наказів, які інші люди сприймають як належне?',
+'Коли ви відвідуєте батьків, чи почуваєтеся слухняною дитиною або дитиною, яка бунтує?',
+'Чи вважаєте ви себе мрійливою людиною, яка віддає перевагу читанню романів або фантастики перед активною участю в житті?',
+'Чи кажуть вам іноді, що вам час дорослішати?',
+'Чи дуже важко вам висловлювати свою думку, коли вона суперечить загальноприйнятим нормам?',
+'Чи багато ви говорите про великі справи, які плануєте на майбутнє, але так і не здійснюєте?']]
+];
+const questions=groups.flatMap(group=>group[3]);
+const answers=Array(questions.length).fill(null);
+const app=document.getElementById('app');
+let index=0;
+function page(html){
+ app.innerHTML=html;
+ const heading=app.querySelector('h1,h2');
+ heading.tabIndex=-1;heading.focus();window.scrollTo(0,0);
+}
+function intro(){
+ page(`<small>Саморефлексія · Транзакційний аналіз</small><h1>Що мені відгукується?</h1><p>З якою ситуацією ви хочете розібратися? Можливо, хочете відмовити, але щоразу погоджуєтеся. Або після маленької помилки ще довго себе критикуєте.</p><p>Тримайте свій приклад у думці. Прочитайте запитання, зробіть паузу й оберіть відповідь, найближчу до вашого досвіду.</p><p class="rule"><strong>42 запитання · 5 вікових періодів</strong></p><p>Анкета допоможе обрати тему для роздумів. Визначити за відповідями, коли й чому виникла складність, неможливо.</p><button class="primary" onclick="ask()">Почати →</button>`);
+}
+function ask(){
+ page(`<small>Запитання ${index+1} із ${questions.length}</small><progress aria-label="Кількість відповідей" max="${questions.length}" value="${answers.filter(x=>x!==null).length}"></progress><h2>${questions[index]}</h2><div class="choices"><button onclick="choose(true)" aria-pressed="${answers[index]===true}">Так</button><button onclick="choose(false)" aria-pressed="${answers[index]===false}">Ні</button></div><div class="nav rule"><button onclick="previous()">← Назад</button><button class="primary" id="next" onclick="advance()" ${answers[index]===null?'disabled':''}>${index===questions.length-1?'Побачити результат':'Далі →'}</button></div>`);
+}
+function choose(value){
+ answers[index]=value;
+ app.querySelectorAll('.choices button').forEach((button,i)=>button.setAttribute('aria-pressed',String(value===(i===0))));
+ app.querySelector('progress').value=answers.filter(x=>x!==null).length;
+ document.getElementById('next').disabled=false;
+}
+function previous(){if(index===0)return intro();index--;ask()}
+function advance(){if(answers[index]===null)return;if(index===questions.length-1)return result();index++;ask()}
+function score(){
+ let offset=0;
+ return groups.map(([age,theme,prompt,items])=>{
+  const yes=items.filter((q,i)=>answers[offset+i]===true);
+  offset+=items.length;
+  return {age,theme,prompt,yes,total:items.length,marked:yes.length*2>=items.length};
+ });
+}
+function result(){
+ const rows=score();
+ const marked=rows.filter(r=>r.marked);
+ const summary=marked.length?'Ви відповіли «Так» щонайменше на половину запитань у таких розділах: <strong>'+marked.map(r=>r.age.toLowerCase()).join(' · ')+'</strong>.':'У кожному розділі відповідей «Так» менше половини. Для роздумів можна обрати навіть одне запитання, яке привернуло вашу увагу.';
+ page(`<small>Результат анкети</small><h1>Ваші орієнтири</h1><p>${summary}</p><p>Вік у назві розділу взято з анкети. Бал показує, скільки описів ви впізнали у своєму досвіді. Він не визначає ймовірність події в цьому віці.</p>${rows.map(r=>`<section class="rule"><div class="${r.marked?'marked':''}"><small>${r.age}</small><h3>${r.theme}</h3><strong>«Так» — ${r.yes.length} із ${r.total}</strong>${r.marked?`<p>${r.prompt}</p>`:''}${r.yes.length?`<details><summary>Переглянути мої «Так»</summary><ul>${r.yes.map(q=>'<li>'+q+'</li>').join('')}</ul></details>`:''}</div></section>`).join('')}<section class="rule"><h2>Коли це вже траплялося?</h2><p>Поверніться до ситуації, з якою починали. Чи пригадується інший конкретний випадок, коли ви відчували або робили щось подібне? Скільки вам тоді приблизно було років?</p><p>Можна завершити фразу «Я пам’ятаю це щонайменше з…». Якщо нічого не пригадується, достатньо вашого прикладу із сьогоднішнього життя.</p></section><div class="nav"><button onclick="ask()">← До відповідей</button><button onclick="restart()">Пройти ще раз</button></div>`);
+}
+function restart(){answers.fill(null);index=0;intro()}
+intro();
+</script></body></html>
